@@ -60,7 +60,7 @@ ${picture(svg(CHARTS, 'pulse'), 'My total commits and how recently the last one 
 
 ${plate('radar', 'work/radar.md', 'RADAR: a 24-hour scope showing its 37 scheduled runs a day, next to the score map that sends a job to the Vault or to resume tailoring.')}
 
-An AI job engine. It reads 30 job feeds, finds funded startups on its own, checks every posting is real, scores each one against your resume and files the best in a Vault. Near-misses get an honest resume rewrite. The last click stays yours. **Next.js, Supabase, Pinecone.** <a href="https://radar-neon-theta.vercel.app">Live</a> · <a href="https://github.com/SHAILESH-RS-UPADHYAY/radar">Code</a> · <a href="work/radar.md">Case study</a>
+An AI job engine. It reads 30 job feeds, finds funded startups on its own, checks every posting is real, scores each one against your resume and files the best in a Vault. Near-misses get an honest resume rewrite. The last click stays yours. **Next.js, Supabase, Pinecone.** <a href="https://radar-jobs.tech">Live</a> · <a href="https://github.com/SHAILESH-RS-UPADHYAY/radar">Code</a> · <a href="work/radar.md">Case study</a>
 
 <br>
 

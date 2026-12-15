@@ -2,7 +2,7 @@
 
 # RADAR
 
-An AI job engine that runs all day and leaves you only the final click. [Open the live site](https://radar-neon-theta.vercel.app).
+An AI job engine that runs all day and leaves you only the final click. [Open the live site](https://radar-jobs.tech).
 
 <picture>
   <source media="(max-width: 600px)" srcset="../assets/plates/radar-m.svg">
@@ -45,4 +45,4 @@ The similarity band belongs to the embedding model. When I changed models I meas
 
 No LinkedIn or Indeed scraping, no fake browsers or rotating IPs, no CAPTCHA solving, and your logins are never used. The final submit on every application is yours.
 
-<sub><a href="https://github.com/SHAILESH-RS-UPADHYAY/radar">Read the code</a> · <a href="https://radar-neon-theta.vercel.app">Try it live</a> · <a href="../README.md">Back to the profile</a></sub>
+<sub><a href="https://github.com/SHAILESH-RS-UPADHYAY/radar">Read the code</a> · <a href="https://radar-jobs.tech">Try it live</a> · <a href="../README.md">Back to the profile</a></sub>
