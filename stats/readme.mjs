@@ -1,9 +1,8 @@
 // Writes README.md. The <picture> blocks repeat a lot, so they live here once.
 import { writeFileSync } from 'node:fs';
 
-const LIVE = 'https://shailesh-stats.vercel.app';
 // The Charts workflow redraws these every few minutes. GitHub serves them as plain files, so a visit never waits on a
-// render. Pointing the images at the endpoint instead breaks them: GitHub's image proxy gives up after about 5 s.
+// render. Rendering them on request breaks them: GitHub's image proxy gives up after about 5 s.
 const CHARTS = 'https://raw.githubusercontent.com/SHAILESH-RS-UPADHYAY/SHAILESH-RS-UPADHYAY/charts';
 const ME = 'https://github.com/SHAILESH-RS-UPADHYAY';
 
@@ -66,7 +65,7 @@ An AI job engine. It reads 30 job feeds, finds funded startups on its own, check
 
 ${plate('vettly', 'work/vettly.md', 'Vettly: an 80,000 character context budget, a four provider failover chain and a seven dimension quality bar that every answer has to clear.')}
 
-Interview prep built on your real work. It reads your resume, your GitHub, the job post and the take-home, then asks what only you could be asked and checks every answer for sounding human. **FastAPI, Python, Neon, Clerk.** <a href="https://vettly-sigma.vercel.app">Live</a> · <a href="https://github.com/SHAILESH-RS-UPADHYAY/vettly">Code</a> · <a href="work/vettly.md">Case study</a>
+Interview prep built on your real work. It reads your resume, your GitHub, the job post and the take-home, then asks what only you could be asked and checks every answer for sounding human. **FastAPI, Python, Neon, Clerk.** <a href="https://vettly.80-225-226-224.sslip.io">Live</a> · <a href="https://github.com/SHAILESH-RS-UPADHYAY/vettly">Code</a> · <a href="work/vettly.md">Case study</a>
 
 <br>
 
@@ -90,7 +89,7 @@ ${picture(svg(CHARTS, 'rhythm'), 'Commits by weekday and hour in India time, wit
 
 ${picture(svg(CHARTS, 'stack'), 'Languages by share of bytes across all my repositories, next to lines, modules, imports and cycles measured in each flagship project.')}
 
-<sub>These charts are redrawn from GitHub every few minutes. <a href="${LIVE}/api/data">The numbers behind them</a>.</sub>
+<sub>These charts are redrawn from GitHub every few minutes. <a href="${CHARTS}/data.json">The numbers behind them</a>.</sub>
 
 <br>
 

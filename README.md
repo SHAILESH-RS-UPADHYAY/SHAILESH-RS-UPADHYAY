@@ -41,7 +41,7 @@ An AI job engine. It reads 30 job feeds, finds funded startups on its own, check
   </picture>
 </a>
 
-Interview prep built on your real work. It reads your resume, your GitHub, the job post and the take-home, then asks what only you could be asked and checks every answer for sounding human. **FastAPI, Python, Neon, Clerk.** <a href="https://vettly-sigma.vercel.app">Live</a> · <a href="https://github.com/SHAILESH-RS-UPADHYAY/vettly">Code</a> · <a href="work/vettly.md">Case study</a>
+Interview prep built on your real work. It reads your resume, your GitHub, the job post and the take-home, then asks what only you could be asked and checks every answer for sounding human. **FastAPI, Python, Neon, Clerk.** <a href="https://vettly.80-225-226-224.sslip.io">Live</a> · <a href="https://github.com/SHAILESH-RS-UPADHYAY/vettly">Code</a> · <a href="work/vettly.md">Case study</a>
 
 <br>
 
@@ -90,7 +90,7 @@ Parses JavaScript, TypeScript and Python imports, finds cycles with Tarjan's alg
   <img src="https://raw.githubusercontent.com/SHAILESH-RS-UPADHYAY/SHAILESH-RS-UPADHYAY/charts/stack-light.svg" width="100%" alt="Languages by share of bytes across all my repositories, next to lines, modules, imports and cycles measured in each flagship project.">
 </picture>
 
-<sub>These charts are redrawn from GitHub every few minutes. <a href="https://shailesh-stats.vercel.app/api/data">The numbers behind them</a>.</sub>
+<sub>These charts are redrawn from GitHub every few minutes. <a href="https://raw.githubusercontent.com/SHAILESH-RS-UPADHYAY/SHAILESH-RS-UPADHYAY/charts/data.json">The numbers behind them</a>.</sub>
 
 <br>
 

@@ -15,10 +15,10 @@ permissions:
   contents: write
   actions: write
 
-# A newer run (a push, the watchdog, the successor) replaces the running loop.
+# A push, a manual run or the successor replaces the running loop. The watchdog only waits in line behind it.
 concurrency:
   group: charts
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
   draw:
@@ -28,7 +28,10 @@ jobs:
       - uses: actions/checkout@v7
       - env:
           GH_TOKEN: ${{ github.token }}
+          # Read-only, and able to see private repos. Without it publish.mjs refuses to draw.
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
         run: |
+          set -o pipefail # so a failed publish.mjs isn't hidden by tail
           remote="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"
           out="$RUNNER_TEMP/charts"
           stop=$((SECONDS + 350 * 60)) last= pushed=-9999
@@ -36,7 +39,7 @@ jobs:
             rm -rf "$out"
             # Push when the numbers change, and at least every 30 minutes so "minutes ago" stays honest.
             if key=$(node stats/publish.mjs "$out" | tail -1) && { [ "$key" != "$last" ] || [ $((SECONDS - pushed)) -ge 1800 ]; }; then
-              ( cd "$out" && git init -q -b charts && git add *.svg \
+              ( cd "$out" && git init -q -b charts && git add *.svg data.json \
                 && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Redraw the charts' \
                 && git push -qf "$remote" charts ) && last=$key pushed=$SECONDS && echo "published $key"
             fi
