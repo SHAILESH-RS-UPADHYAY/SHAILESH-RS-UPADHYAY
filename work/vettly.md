@@ -27,7 +27,7 @@ Generic prep gives you generic answers. Vettly reads your resume, your public Gi
 
 | | |
 |---|---|
-| **Backend** | FastAPI, Python, a WebSocket for live voice through Deepgram |
+| **Backend** | FastAPI, Python |
 | **Hosted mode** | Clerk sign-in and Neon Postgres, each person with a private data space |
 | **Local mode** | One double-click launcher, no sign-in, data on your own disk |
 | **Tested** | Two users never see each other's data, bad tokens are refused, the daily AI allowance holds |
