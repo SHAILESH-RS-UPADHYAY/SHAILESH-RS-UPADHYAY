@@ -36,14 +36,19 @@ const HISTORY = `query($repo: ID!, $id: ID!, $after: String) { node(id: $repo) {
 export async function fetchAccount(token) {
   const { user: u } = await gql(token, `query($login: String!) { user(login: $login) {
     id
-    contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } }
+    contributionsCollection { contributionYears contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false) { nodes {
       id name isPrivate
       languages(first: 10, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name } } }
     } }
   } }`, { login: LOGIN });
 
-  const repos = await Promise.all(u.repositories.nodes.map(async (r) => {
+  // GitHub answers for at most a year at a time, so the all-time count asks for each year and adds them up.
+  const years = u.contributionsCollection.contributionYears.map((y) => `y${y}: contributionsCollection(from: "${y}-01-01T00:00:00Z", to: "${y}-12-31T23:59:59Z") { contributionCalendar { totalContributions } }`);
+  const allTime = gql(token, `query($login: String!) { user(login: $login) { ${years.join(' ')} } }`, { login: LOGIN })
+    .then(({ user }) => Object.values(user).reduce((a, y) => a + y.contributionCalendar.totalContributions, 0));
+
+  const repos = Promise.all(u.repositories.nodes.map(async (r) => {
     const dates = [];
     let after = null;
     do {
@@ -54,7 +59,8 @@ export async function fetchAccount(token) {
     } while (after);
     return { name: r.name, private: r.isPrivate, dates, languages: r.languages.edges.map((e) => ({ name: e.node.name, size: e.size })) };
   }));
-  return { calendar: u.contributionsCollection.contributionCalendar, repos };
+  const [total, list] = await Promise.all([allTime, repos]);
+  return { calendar: u.contributionsCollection.contributionCalendar, allTime: total, repos: list };
 }
 
 function shares(languages) {
@@ -65,7 +71,7 @@ function shares(languages) {
 const istDay = (ms) => new Date(ms + IST).toISOString().slice(0, 10);
 const round = (n, d = 3) => +n.toFixed(d);
 
-export function summarize({ calendar, repos }, now = Date.now()) {
+export function summarize({ calendar, repos, allTime = calendar.totalContributions }, now = Date.now()) {
   const days = calendar.weeks.flatMap((w) => w.contributionDays);
   const today = istDay(now);
 
@@ -150,6 +156,7 @@ export function summarize({ calendar, repos }, now = Date.now()) {
     totals: {
       commits: totalCommits,
       contributions: calendar.totalContributions,
+      allTime,
       repos: repos.filter((r) => r.dates.length).length,
       activeDays: active.size,
       streak: { current, longest },

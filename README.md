@@ -16,7 +16,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SHAILESH-RS-UPADHYAY/SHAILESH-RS-UPADHYAY/charts/pulse-dark-m.svg">
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/SHAILESH-RS-UPADHYAY/SHAILESH-RS-UPADHYAY/charts/pulse-light-m.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SHAILESH-RS-UPADHYAY/SHAILESH-RS-UPADHYAY/charts/pulse-dark.svg">
-  <img src="https://raw.githubusercontent.com/SHAILESH-RS-UPADHYAY/SHAILESH-RS-UPADHYAY/charts/pulse-light.svg" width="100%" alt="My total commits and how recently the last one landed, contributions in the last 12 months, my streak, and a calendar of every day, drawn from GitHub.">
+  <img src="https://raw.githubusercontent.com/SHAILESH-RS-UPADHYAY/SHAILESH-RS-UPADHYAY/charts/pulse-light.svg" width="100%" alt="My contributions on GitHub so far, how recently the last commit landed, my total commits, my streak, and a calendar of every day, drawn from GitHub.">
 </picture>
 
 <br>

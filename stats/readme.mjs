@@ -51,7 +51,7 @@ const readme = `${picture(svg('assets', 'header'), 'Shailesh Upadhyay. AI engine
 </picture>
 </a>
 
-${picture(svg(CHARTS, 'pulse'), 'My total commits and how recently the last one landed, contributions in the last 12 months, my streak, and a calendar of every day, drawn from GitHub.')}
+${picture(svg(CHARTS, 'pulse'), 'My contributions on GitHub so far, how recently the last commit landed, my total commits, my streak, and a calendar of every day, drawn from GitHub.')}
 
 <br>
 

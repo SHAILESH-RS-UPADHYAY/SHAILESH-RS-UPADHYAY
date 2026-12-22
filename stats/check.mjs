@@ -34,6 +34,7 @@ assert(/in a private repo/.test(PLATES.pulse(vm, { now: NOW })), 'pulse should s
 // Counting.
 assert.equal(vm.totals.commits, 4);
 assert.equal(vm.hidden.commits, 2);
+assert.equal(summarize({ ...raw, allTime: 12 }, NOW).totals.allTime, 12);
 assert.equal(vm.hidden.projects, 1);
 assert.equal(vm.projects.length, 2);
 assert.equal(vm.totals.repos, 3, 'a repo with no commits of mine is not counted');

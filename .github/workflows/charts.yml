@@ -45,4 +45,6 @@ jobs:
             fi
             sleep 300
           done
+          # Nothing published all run means something is broken, so go red instead of hiding it. The waiting watchdog takes over.
+          if [ $pushed -lt 0 ]; then echo '::error::No charts were published in this run. The errors above say why.'; exit 1; fi
           gh workflow run charts.yml --ref main --repo "$GITHUB_REPOSITORY"

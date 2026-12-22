@@ -91,32 +91,33 @@ export function pulse(vm, { theme = 'dark', narrow = false, now = Date.now() } =
   const { weeks } = timeline(vm);
   const p = pen(c);
   const T = vm.totals;
-  const digits = fmt(T.commits);
+  // GitHub's own count, which keeps commits that a force push replaced. The commits tile counts what is on the branches now.
+  const digits = fmt(T.allTime ?? T.contributions);
   const heroSize = narrow ? 68 : 88;
   const heroW = digits.length * heroSize * 0.56;
 
   const when = T.last ? ago(T.last.at, now) : '';
   const where = T.last?.repo ? `in ${T.last.repo}` : 'in a private repo';
-  const line = T.last ? `Latest ${when === 'just now' ? 'one just now' : when}, ${where}.` : '';
+  const line = T.last ? `Latest commit ${when}, ${where}.` : '';
   const dot = (x, y) => p.raw(`<circle class="live" cx="${x}" cy="${y}" r="4" fill="${c.accent}"/>`);
 
   let y;
   p.t(pad - 3, narrow ? 72 : 92, digits, { font: 'SansBold', size: heroSize, fill: c.ink, extra: 'letter-spacing="-2"' });
   if (narrow) {
-    p.t(pad, 106, 'commits, private work included.', { font: 'Newsreader', size: 22, fill: c.ink });
+    p.t(pad, 106, 'contributions on GitHub so far.', { font: 'Newsreader', size: 22, fill: c.ink });
     dot(pad + 4, 127);
     p.t(pad + 16, 132, line, { size: 15 });
     y = 170;
   } else {
     const x = pad + heroW + 18;
-    p.t(x, 60, 'commits, private work included.', { font: 'Newsreader', size: 28, fill: c.ink });
+    p.t(x, 60, 'contributions on GitHub so far.', { font: 'Newsreader', size: 28, fill: c.ink });
     dot(x + 4, 83);
     p.t(x + 16, 88, line, { size: 16 });
     y = 150;
   }
 
   const stats = [
-    [fmt(T.contributions), 'contributions in 12 months'],
+    [fmt(T.commits), 'commits, private work included'],
     [`${T.streak.current} ${T.streak.current === 1 ? 'day' : 'days'}`, T.streak.longest > T.streak.current ? `streak, best ${T.streak.longest}` : 'current streak, the longest yet'],
     [fmt(T.activeDays), 'days with a commit'],
     [fmt(T.busiest.count), `contributions on ${T.busiest.date ? dayLabel(T.busiest.date) : '-'}, the peak`],
@@ -177,7 +178,7 @@ export function pulse(vm, { theme = 'dark', narrow = false, now = Date.now() } =
 
   return canvas({
     theme, W, H,
-    title: `${digits} commits. ${line} ${fmt(T.contributions)} contributions in the last 12 months, current streak ${T.streak.current} days.`,
+    title: `${digits} contributions on GitHub so far. ${fmt(T.commits)} commits, private work included. ${line} Current streak ${T.streak.current} days.`,
     fonts: ['Newsreader', 'Sans', 'SansBold'],
     css: `${waveCss(weeks.length)}.live,.now{transform-box:fill-box;transform-origin:center;animation:live 2.4s ease-in-out infinite!important}@keyframes live{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}}`,
   }, p.done());
